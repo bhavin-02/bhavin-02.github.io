@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* ============================================================
+   Typeface — Cabinet Grotesk
+   Self-hosted variable font (weights 100–900), free via
+   Fontshare / Indian Type Foundry. See public/fonts/.
+   ============================================================ */
+@font-face {
+  font-family: "Cabinet Grotesk";
+  src: url("/fonts/cabinet-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
@@ -171,8 +184,8 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-display: "Fraunces", "Sora", ui-serif, Georgia, serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Easings exposed as Tailwind utilities (ease-smooth, ease-expo, …) */
