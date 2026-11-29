@@ -60,7 +60,7 @@ export function Experience() {
           rel="noreferrer"
           className="label link-line mt-8 inline-flex text-ink"
         >
-          Google Docs ↗
+          Resume
         </a>
       </Reveal>
     </Section>

@@ -56,7 +56,7 @@ export function Hero() {
                   rel="noreferrer"
                   className="label link-line text-ink"
                 >
-                  View Resume
+                  Resume
                 </a>
                 <a
                   href={URLS.LINKED_IN}
@@ -112,7 +112,7 @@ export function Hero() {
         <Reveal delay={0.1}>
           <div className="mt-14 grid grid-cols-2 gap-px border-y border-line bg-line sm:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.label} className="bg-paper py-7 sm:px-5">
+              <div key={s.label} className="bg-paper px-5 py-4">
                 <div className="display text-4xl md:text-5xl">
                   <AnimatedCounter value={Number(s.value)} />
                   <span className="text-accent">{s.suffix}</span>

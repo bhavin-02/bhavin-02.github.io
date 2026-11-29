@@ -113,7 +113,7 @@ export function ModernNavigation() {
               rel="noreferrer"
               className="label link-line hidden text-ink md:inline-flex"
             >
-              Google Docs ↗
+              Resume
             </a>
             <button
               onClick={() => setIsOpen(true)}
