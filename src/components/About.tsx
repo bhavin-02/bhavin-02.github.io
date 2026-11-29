@@ -1,97 +1,82 @@
-import { motion } from 'motion/react';
-import { highlights, profile, stats } from '../data/portfolio';
-import { softSpring, useSpotlight } from './common/motion';
-import {
-  AnimatedCounter,
-  Aurora,
-  SectionHeading,
-  Stagger,
-  StaggerItem,
-} from './common/primitives';
-
-function StatCard({
-  value,
-  suffix,
-  label,
-}: {
-  value: string | number;
-  suffix?: string;
-  label: string;
-}) {
-  const spot = useSpotlight<HTMLDivElement>();
-
-  return (
-    <motion.div
-      ref={spot.ref}
-      onMouseMove={spot.onMouseMove}
-      whileHover={{ y: -6 }}
-      transition={softSpring}
-      className="spotlight sheen group relative h-full overflow-hidden rounded-2xl glass glass-hover p-6 text-center"
-    >
-      <div className="absolute inset-x-0 -top-px h-px bg-linear-to-r from-transparent via-neon-violet/60 to-transparent" />
-      <div className="relative z-10 text-4xl font-extrabold text-gradient md:text-5xl">
-        <AnimatedCounter value={Number(value)} suffix={suffix} />
-      </div>
-      <div className="relative z-10 mt-2 text-sm text-white/55">{label}</div>
-    </motion.div>
-  );
-}
+import { highlights } from "../data/portfolio";
+import { Reveal, Section } from "./common/primitives";
 
 export function About() {
   return (
-    <section id="about" className="relative overflow-hidden py-28">
-      <Aurora className="opacity-50" />
+    <Section id="about" index="01" label="About">
+      <Reveal>
+        <h2 className="display max-w-2xl text-4xl sm:text-5xl lg:text-6xl">
+          Engineer first,
+          <br />
+          product thinker<span className="text-accent">.</span>
+        </h2>
+      </Reveal>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-5">
-        <SectionHeading
-          eyebrow="About me"
-          title={
-            <>
-              Turning complex requirements into{' '}
-              <span className="text-gradient">delightful products</span>
-            </>
-          }
-          subtitle={profile.summaryLong}
-        />
+      <div className="mt-10 grid gap-10 xl:grid-cols-12">
+        <Reveal delay={0.08} className="xl:col-span-7">
+          <div className="space-y-5 text-base leading-relaxed text-ink-soft">
+            <p>
+              I've spent the last four years building production software
+              across healthcare, fintech, marketplaces and social. Most of that
+              time I've been the technical lead: writing the code, but also
+              scoping the work, talking to clients, setting the design system
+              and staying with a release until it's live.
+            </p>
+            <p>
+              I like the unglamorous parts. Clear component boundaries.
+              Predictable state. Forms that don't lose the user's work. A
+              codebase that still makes sense a year later. The visible result
+              is a product that feels obvious to use, which is usually the
+              hardest thing to get right.
+            </p>
+          </div>
+        </Reveal>
 
-        {/* Stats */}
-        <Stagger className="mt-16 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {stats.map(s => (
-            <StaggerItem key={s.label} className="h-full">
-              <StatCard value={s.value} suffix={s.suffix} label={s.label} />
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        {/* Highlight cards */}
-        <Stagger
-          className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4"
-          stagger={0.1}
-        >
-          {highlights.map(h => {
-            const Icon = h.icon;
-            return (
-              <StaggerItem key={h.title} className="h-full">
-                <motion.div
-                  whileHover={{ y: -6 }}
-                  transition={softSpring}
-                  className="group relative h-full overflow-hidden rounded-2xl border-gradient border-gradient-glass p-6"
-                >
-                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl glass-chip text-neon-violet transition-all duration-500 group-hover:scale-110 group-hover:text-neon-amber">
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="text-lg font-semibold text-white">
-                    {h.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-white/55">
-                    {h.description}
-                  </p>
-                </motion.div>
-              </StaggerItem>
-            );
-          })}
-        </Stagger>
+        <Reveal delay={0.16} className="xl:col-span-5">
+          <dl className="space-y-5 border-t border-line pt-5 xl:border-l xl:border-t-0 xl:pl-8 xl:pt-0">
+            <div>
+              <dt className="label">Based in</dt>
+              <dd className="mt-2 text-sm leading-relaxed">
+                Ahmedabad, Gujarat, India
+              </dd>
+            </div>
+            <div>
+              <dt className="label">Experience</dt>
+              <dd className="mt-2 text-sm leading-relaxed">
+                4+ years · 15+ production applications
+              </dd>
+            </div>
+            <div>
+              <dt className="label">Domains</dt>
+              <dd className="mt-2 text-sm leading-relaxed">
+                Healthcare, fintech, e-commerce, real estate, events, social
+              </dd>
+            </div>
+            <div>
+              <dt className="label">Working with</dt>
+              <dd className="mt-2 text-sm leading-relaxed">
+                MERN stack, TypeScript, React Native
+              </dd>
+            </div>
+          </dl>
+        </Reveal>
       </div>
-    </section>
+
+      <div className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2">
+        {highlights.map((h, i) => (
+          <Reveal key={h.title} delay={i * 0.05}>
+            <div className="border-t border-line pt-5">
+              <div className="label text-accent">
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <h3 className="mt-3 text-lg font-semibold">{h.title}</h3>
+              <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted">
+                {h.description}
+              </p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </Section>
   );
 }

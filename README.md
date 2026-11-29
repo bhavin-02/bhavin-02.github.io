@@ -1,8 +1,9 @@
 # Bhavin Gunjariya — Portfolio
 
-A fast, animated personal portfolio for **Bhavin Gunjariya**, React / React Native developer.
-Dark, premium "midnight + champagne gold" theme with scroll-reveal motion, a filterable
-project showcase, and per-project case-study pages.
+A fast, typographic personal portfolio for **Bhavin Gunjariya**, MERN stack and
+React Native developer. Warm paper-and-ink editorial design with one vermilion
+accent, numbered sections, a filterable project index, and per-project
+case-study pages.
 
 🔗 **Live:** https://bhavin-02.github.io
 
@@ -29,7 +30,7 @@ bun run lint     # run ESLint
 ```
 src/
 ├── components/          # Section components (Hero, About, Experience, …)
-│   └── common/          # Reusable motion primitives (Reveal, TiltCard, …)
+│   └── common/          # Reusable motion primitives (Reveal, Section, …)
 ├── data/
 │   ├── portfolio.ts     # Profile, experience, skills, stats
 │   └── projectsData.ts  # Projects + per-project accent colors
@@ -37,7 +38,7 @@ src/
 ├── styles/globals.css   # Tailwind entry + design system (tokens, keyframes)
 └── constants/           # Contact / social links
 public/
-├── logo.svg             # Favicon (gold "B" monogram)
+├── logo.svg             # Favicon (ink "B" monogram)
 ├── og-image.jpg         # Social share preview (1200×630)
 └── Bhavin-Gunjariya-Resume.pdf
 ```

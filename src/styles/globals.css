@@ -16,568 +16,220 @@
 @custom-variant dark (&:is(.dark *));
 
 /* ============================================================
-   Design tokens — midnight + champagne gold (understated luxury)
+   Design tokens — warm paper, ink, one vermilion accent.
+   The whole site is built from these five surfaces plus rules.
    ============================================================ */
 :root {
   --font-size: 16px;
 
-  /* Base surfaces */
-  --background: #06070c;
-  --foreground: #f3f1ea;
+  /* Surfaces */
+  --paper: #f1eee6;
+  --paper-raised: #f7f5ef;
+  --paper-sunken: #e8e4d8;
 
-  --card: rgba(255, 255, 255, 0.03);
-  --card-foreground: #f3f1ea;
-  --popover: rgba(12, 12, 18, 0.92);
-  --popover-foreground: #f3f1ea;
+  /* Type */
+  --ink: #17160f;
+  --ink-soft: #3a372d;
+  --muted: #6d6759;
 
-  /* Gold brand palette */
-  --primary: #d4af6a; /* champagne gold */
-  --primary-foreground: #0b0b0f;
-  --secondary: rgba(255, 255, 255, 0.06);
-  --secondary-foreground: #f3f1ea;
-  --accent: #c79a4e; /* deeper gold */
-  --accent-foreground: #0b0b0f;
+  /* Rules & accent */
+  --line: rgba(23, 22, 15, 0.14);
+  --line-strong: rgba(23, 22, 15, 0.34);
+  --accent: #b8402a;
+  --accent-ink: #f8f5ee;
+  --accent-soft: rgba(184, 64, 42, 0.08);
 
-  /* Warm accent variants (reused by legacy "neon-*" utility names) */
-  --neon-cyan: #e7cf9c; /* pale champagne */
-  --neon-blue: #cbb07a;
-  --neon-indigo: #d4af6a; /* gold */
-  --neon-violet: #c79a4e; /* brass gold */
-  --neon-fuchsia: #d9a878; /* rose gold */
-  --neon-emerald: #cbb076; /* sand gold */
-  --neon-amber: #e3c281; /* light gold */
+  /* Legacy aliases kept so nothing silently loses its colour */
+  --background: var(--paper);
+  --foreground: var(--ink);
 
-  --muted: rgba(255, 255, 255, 0.05);
-  --muted-foreground: rgba(243, 241, 234, 0.58);
-
-  --destructive: #e0685f;
-  --destructive-foreground: #ffffff;
-
-  --border: rgba(212, 175, 106, 0.14);
-  --input: transparent;
-  --input-background: rgba(255, 255, 255, 0.03);
-  --switch-background: rgba(255, 255, 255, 0.18);
-  --ring: #d4af6a;
-
-  --font-weight-medium: 500;
-  --font-weight-normal: 400;
-
-  --chart-1: #d4af6a;
-  --chart-2: #c79a4e;
-  --chart-3: #e7cf9c;
-  --chart-4: #cbb07a;
-  --chart-5: #b8935a;
-
-  --radius: 1rem;
-
-  --sidebar: rgba(255, 255, 255, 0.03);
-  --sidebar-foreground: #f3f1ea;
-  --sidebar-primary: #d4af6a;
-  --sidebar-primary-foreground: #0b0b0f;
-  --sidebar-accent: rgba(255, 255, 255, 0.06);
-  --sidebar-accent-foreground: #f3f1ea;
-  --sidebar-border: rgba(212, 175, 106, 0.14);
-  --sidebar-ring: #d4af6a;
-
-  /* ----------------------------------------------------------
-     Glass system — one place to retune every frosted surface
-     ---------------------------------------------------------- */
-  --glass-blur-sm: 10px;
-  --glass-blur-md: 16px;
-  --glass-blur-lg: 26px;
-  --glass-saturate: 165%;
-
-  /* Translucent fill: a faint diagonal so the pane catches light
-     unevenly, the way real glass does. */
-  --glass-fill: linear-gradient(
-    148deg,
-    rgba(255, 255, 255, 0.085) 0%,
-    rgba(255, 255, 255, 0.028) 44%,
-    rgba(255, 255, 255, 0.052) 100%
-  );
-  --glass-fill-strong: linear-gradient(
-    148deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(16, 15, 12, 0.55) 46%,
-    rgba(16, 15, 12, 0.68) 100%
-  );
-
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-border-lit: rgba(212, 175, 106, 0.34);
-
-  /* Specular edges: bright hairline on top, shadowed lip at the bottom. */
-  --glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 0 rgba(0, 0, 0, 0.3),
-    inset 0 0 30px -18px rgba(255, 255, 255, 0.5);
-  --glass-drop: 0 18px 46px -26px rgba(0, 0, 0, 0.9);
-
-  /* ----------------------------------------------------------
-     Motion — shared easings + durations
-     ---------------------------------------------------------- */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --dur-fast: 200ms;
-  --dur-mid: 400ms;
-  --dur-slow: 700ms;
-}
-
-/* Phones do the same per-frame compositing on far less GPU. Trim the blur
-   radii rather than dropping the material — the look survives, the
-   scrolling stays smooth. */
-@media (max-width: 767px) {
-  :root {
-    --glass-blur-sm: 6px;
-    --glass-blur-md: 10px;
-    --glass-blur-lg: 14px;
-  }
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-sunken: var(--paper-sunken);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-input-background: var(--input-background);
-  --color-switch-background: var(--switch-background);
-  --color-ring: var(--ring);
-
-  --color-neon-cyan: var(--neon-cyan);
-  --color-neon-blue: var(--neon-blue);
-  --color-neon-indigo: var(--neon-indigo);
-  --color-neon-violet: var(--neon-violet);
-  --color-neon-fuchsia: var(--neon-fuchsia);
-  --color-neon-emerald: var(--neon-emerald);
-  --color-neon-amber: var(--neon-amber);
-
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 
   --font-display: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Cabinet Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Easings exposed as Tailwind utilities (ease-smooth, ease-expo, …) */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
-
-  /* Animations exposed as Tailwind utilities */
-  --animate-aurora: aurora 18s ease-in-out infinite alternate;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-float-slow: float 9s ease-in-out infinite;
-  --animate-gradient: gradient-pan 6s ease infinite;
-  --animate-shimmer: shimmer 2.5s linear infinite;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-marquee-rev: marquee-rev 40s linear infinite;
-  --animate-glow: glow-pulse 3s ease-in-out infinite;
-  --animate-spin-slow: spin 24s linear infinite;
-  --animate-breathe: breathe 7s ease-in-out infinite;
 }
 
 @layer base {
   * {
-    border-color: var(--border);
+    border-color: var(--line);
   }
 
   html {
     font-size: var(--font-size);
+    -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--paper);
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--primary) 38%, transparent);
-    color: #fff;
+    background: var(--accent);
+    color: var(--accent-ink);
   }
 
-  h1, h2, h3, h4, h5 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    font-weight: 600;
+    letter-spacing: -0.035em;
   }
 
-  /* Interactive elements ease rather than snap. */
   a,
   button {
-    transition: color var(--dur-fast) var(--ease-smooth),
-      background-color var(--dur-fast) var(--ease-smooth),
-      border-color var(--dur-fast) var(--ease-smooth),
-      box-shadow var(--dur-mid) var(--ease-smooth),
-      transform var(--dur-mid) var(--ease-smooth);
+    transition:
+      color 200ms var(--ease-smooth),
+      background-color 200ms var(--ease-smooth),
+      border-color 200ms var(--ease-smooth),
+      opacity 200ms var(--ease-smooth);
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 
-  /* Custom scrollbar */
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 11px;
+    height: 11px;
   }
   ::-webkit-scrollbar-track {
-    background: #06070c;
+    background: var(--paper);
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #d4af6a, #a97e3c);
+    background: var(--ink);
     border-radius: 999px;
-    border: 2px solid #06070c;
+    border: 3px solid var(--paper);
   }
 }
 
 /* ============================================================
-   Utilities — glass, glow, gradients, backgrounds
+   Utilities
    ============================================================ */
 @layer utilities {
-  /* ---- Frosted glass tiers ------------------------------------------
-     All tiers share one recipe: translucent diagonal fill, a real
-     backdrop blur, a hairline border and specular inner edges. They
-     differ only in blur radius and opacity, so every surface reads as
-     the same material. The blur radius is the expensive part — use
-     `glass-sm` for chips and reserve `glass-blur` for the few overlays
-     that float above scrolling content.
-
-     IMPORTANT: write only the unprefixed `backdrop-filter`. Tailwind v4's
-     Lightning CSS auto-adds `-webkit-backdrop-filter` for older Safari at
-     build time. If you ALSO hand-write the `-webkit-` line, Lightning
-     collapses the pair and keeps ONLY the prefixed one — which current
-     Chromium no longer recognises, so the blur silently vanishes in the
-     production build (it still shows in dev, which isn't minified). */
-  .glass {
-    background-image: var(--glass-fill);
-    background-color: rgba(18, 17, 14, 0.34);
-    backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
-    border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-specular), var(--glass-drop);
-    transition: background-color var(--dur-mid) var(--ease-smooth),
-      border-color var(--dur-mid) var(--ease-smooth),
-      box-shadow var(--dur-mid) var(--ease-smooth);
+  /* Page gutter — one measure used by every section. */
+  .container-x {
+    width: 100%;
+    margin-inline: auto;
+    max-width: 78rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-x {
+      padding-inline: 2.5rem;
+    }
   }
 
-  .glass-sm {
-    background-image: var(--glass-fill);
-    background-color: rgba(18, 17, 14, 0.26);
-    backdrop-filter: blur(var(--glass-blur-sm)) saturate(var(--glass-saturate));
-    border: 1px solid var(--glass-border);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-      inset 0 -1px 0 0 rgba(0, 0, 0, 0.24);
-    transition: background-color var(--dur-mid) var(--ease-smooth),
-      border-color var(--dur-mid) var(--ease-smooth),
-      box-shadow var(--dur-mid) var(--ease-smooth);
+  /* Small uppercase mono caption — the site's only "label" style. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1.2;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
   }
 
-  .glass-strong {
-    background-image: var(--glass-fill-strong);
-    background-color: rgba(13, 12, 10, 0.5);
-    backdrop-filter: blur(var(--glass-blur-lg)) saturate(var(--glass-saturate));
-    border: 1px solid rgba(212, 175, 106, 0.2);
-    box-shadow: var(--glass-specular), 0 30px 70px -32px rgba(0, 0, 0, 0.95);
-    transition: background-color var(--dur-mid) var(--ease-smooth),
-      border-color var(--dur-mid) var(--ease-smooth),
-      box-shadow var(--dur-mid) var(--ease-smooth);
+  /* Slightly looser mono used for metadata and tag lists. */
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    color: var(--muted);
   }
 
-  /* Nested glass — pills and icon tiles that sit *inside* a frosted
-     pane. backdrop-filter starts a new backdrop root, so a blurred chip
-     on a blurred card can only sample its parent's flat fill: the blur
-     costs GPU time and buys nothing. These keep the same fill, hairline
-     and specular edge, minus the blur. */
-  .glass-chip {
-    background-image: var(--glass-fill);
-    background-color: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-    transition: background-color var(--dur-fast) var(--ease-smooth),
-      border-color var(--dur-fast) var(--ease-smooth),
-      transform var(--dur-fast) var(--ease-smooth);
+  /* Editorial display type. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.92;
   }
 
-  /* Overlay glass — nav and menus floating above moving content. */
-  .glass-blur {
-    background-image: var(--glass-fill-strong);
-    background-color: rgba(11, 10, 8, 0.52);
-    backdrop-filter: blur(var(--glass-blur-lg)) saturate(180%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: var(--glass-specular), 0 24px 60px -30px rgba(0, 0, 0, 0.9);
-  }
-
-  /* Hover treatment for glass that is clickable. */
-  .glass-hover:hover {
-    background-color: rgba(34, 31, 25, 0.44);
-    border-color: var(--glass-border-lit);
-    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.24),
-      inset 0 -1px 0 0 rgba(0, 0, 0, 0.3),
-      inset 0 0 40px -16px rgba(212, 175, 106, 0.45),
-      0 26px 56px -28px rgba(0, 0, 0, 0.95);
-  }
-
-  /* Cursor-tracked specular bloom. Pair with the useSpotlight() hook,
-     which writes --mx/--my. Host must be positioned and carry a radius. */
-  .spotlight::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    background: radial-gradient(
-      260px circle at var(--mx, 50%) var(--my, 50%),
-      rgba(212, 175, 106, 0.16),
-      transparent 68%
-    );
-    opacity: 0;
-    transition: opacity var(--dur-mid) var(--ease-smooth);
-  }
-  .spotlight:hover::after {
-    opacity: 1;
-  }
-
-  /* Single light sweep across the pane on hover. */
-  .sheen::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -160%;
-    width: 65%;
-    height: 100%;
-    pointer-events: none;
-    transform: skewX(-18deg);
-    background: linear-gradient(
-      100deg,
-      transparent,
-      rgba(255, 255, 255, 0.13),
-      transparent
-    );
-    transition: left 900ms var(--ease-smooth);
-  }
-  .sheen:hover::before {
-    left: 160%;
-  }
-
-  /* Rich, deep gold — legible with white text */
-  .gradient-primary {
-    background: linear-gradient(135deg, #e3c281 0%, #c79a4e 48%, #a97c3a 100%);
-  }
-  .gradient-secondary {
-    background: linear-gradient(135deg, #e7cf9c 0%, #cbb07a 100%);
-  }
-  .gradient-accent {
-    background: linear-gradient(135deg, #d9a878 0%, #c79a4e 100%);
-  }
-
-  /* Light champagne text on dark — the premium signature */
-  .text-gradient {
-    background: linear-gradient(120deg, #f2e2bd 0%, #d4af6a 50%, #e7cf9c 100%);
-    background-size: 200% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-  .text-gradient-animate {
-    background: linear-gradient(120deg, #f2e2bd, #d4af6a, #e7cf9c, #f2e2bd);
-    background-size: 300% auto;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    animation: gradient-pan 7s ease infinite;
-  }
-  .text-gradient-secondary {
-    background: linear-gradient(120deg, #e7cf9c 0%, #cbb07a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-  }
-
-  /* Soft, low-opacity gold glows (restrained) */
-  .glow-primary {
-    box-shadow: 0 0 0 1px rgba(212, 175, 106, 0.22),
-      0 10px 44px -12px rgba(212, 175, 106, 0.4);
-  }
-  .glow-violet {
-    box-shadow: 0 0 42px -10px rgba(199, 154, 78, 0.4);
-  }
-  .glow-cyan {
-    box-shadow: 0 0 42px -10px rgba(231, 207, 156, 0.38);
-  }
-  .text-glow {
-    text-shadow: 0 0 26px rgba(212, 175, 106, 0.4);
-  }
-
-  /* Gradient border card — translucent pane behind a lit rim. Left
-     un-blurred so it can host frosted children; add
-     `border-gradient-glass` when the card has no glass inside it. */
-  .border-gradient {
+  /* Underline that draws in from the left on hover. */
+  .link-line {
     position: relative;
-    background-image: var(--glass-fill);
-    background-color: rgba(18, 17, 14, 0.3);
-    border: 1px solid transparent;
-    background-clip: padding-box;
-    box-shadow: var(--glass-drop);
-    transition: box-shadow var(--dur-mid) var(--ease-smooth);
   }
-  .border-gradient-glass {
-    backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
-  }
-  .border-gradient::before {
+  .link-line::after {
     content: "";
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(135deg, rgba(212, 175, 106, 0.55), rgba(212, 175, 106, 0.08), rgba(231, 207, 156, 0.4));
-    background-size: 220% 220%;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-    animation: gradient-pan 11s ease-in-out infinite;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 350ms var(--ease-smooth);
+  }
+  .link-line:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
   }
 
-  /* Backgrounds */
-  .bg-grid {
-    background-image: linear-gradient(rgba(212, 175, 106, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(212, 175, 106, 0.05) 1px, transparent 1px);
-    background-size: 56px 56px;
-  }
-  .bg-dots {
-    background-image: radial-gradient(rgba(212, 175, 106, 0.1) 1px, transparent 1px);
-    background-size: 26px 26px;
-  }
-  .mask-fade-b {
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
-  }
-  .mask-radial {
-    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 60%, transparent 100%);
-    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 60%, transparent 100%);
-  }
-
-  /* Fine film grain — keeps large frosted panes from banding. */
-  .grain::after {
+  /* Fine paper grain over the whole page. Barely there, but it stops
+     the large flat surfaces from looking like a screen. */
+  .paper-grain::before {
     content: "";
     position: fixed;
     inset: 0;
-    z-index: 70;
+    z-index: 60;
     pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.028;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-}
-
-/* Browsers without backdrop-filter get a near-opaque fallback so text
-   never lands on a see-through pane. */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass,
-  .glass-sm,
-  .glass-strong,
-  .glass-blur,
-  .border-gradient-glass,
-  .border-gradient {
-    background-color: rgba(20, 19, 16, 0.88);
-  }
-}
-
-/* ============================================================
-   Keyframes
-   ============================================================ */
-/* Translate-only (no scale) so the large blurred layer is rasterized once and
-   just moved on the GPU — avoids re-rasterizing the blur every frame. */
-@keyframes aurora {
-  0% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(5%, -4%, 0); }
-  100% { transform: translate3d(-4%, 5%, 0); }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
-@keyframes gradient-pan {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-@keyframes marquee-rev {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-@keyframes glow-pulse {
-  0%, 100% { opacity: 0.5; }
-  50% { opacity: 1; }
-}
-@keyframes breathe {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.04); }
 }
 
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Respect reduced transparency — drop the blur, keep the layout */
-@media (prefers-reduced-transparency: reduce) {
-  .glass,
-  .glass-sm,
-  .glass-strong,
-  .glass-blur,
-  .border-gradient-glass,
-  .border-gradient {
-    backdrop-filter: none !important;
-    background-color: rgba(20, 19, 16, 0.94) !important;
   }
 }

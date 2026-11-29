@@ -10,19 +10,19 @@ import {
 
 export const profile = {
   name: "Bhavin Gunjariya",
-  role: "React / React Native Developer",
+  role: "MERN Stack / React Native Developer",
   location: "Ahmedabad, Gujarat, India",
   email: "bhaving1112@gmail.com",
   phone: "+91 90336 60048",
   roles: [
-    "React Developer",
+    "MERN Stack Developer",
     "React Native Developer",
-    "Next.js Engineer",
-    "Frontend Team Lead",
+    "Node.js Engineer",
+    "Full-stack Team Lead",
     "Mobile App Developer",
   ],
   summary:
-    "Results-driven React / React Native developer with 4+ years designing and shipping scalable web and mobile applications — including 2+ years leading cross-functional engineering teams — across healthcare, fintech/NBFC, e-commerce, real estate, event marketplace and social networking domains.",
+    "Results-driven MERN stack and React Native developer with 4+ years designing and shipping scalable web and mobile applications — including 2+ years leading cross-functional engineering teams — across healthcare, fintech/NBFC, e-commerce, real estate, event marketplace and social networking domains.",
   summaryLong:
     "I've delivered 15+ production applications spanning role-based platforms, real-time systems and payment integrations, owning end-to-end delivery from client communication and requirements gathering through to production deployment. I love translating complex business requirements into pixel-perfect, high-performance user experiences.",
 };
@@ -59,9 +59,9 @@ export const highlights: {
   },
   {
     icon: Palette,
-    title: "Pixel-perfect UI",
+    title: "Interface craft",
     description:
-      "Design-system implementation and accessible, responsive UIs that stay consistent across platforms.",
+      "Design systems and responsive, accessible interfaces that stay consistent from a 320px phone to a desktop dashboard.",
   },
 ];
 
@@ -77,7 +77,7 @@ export interface ExperienceItem {
 export const experience: ExperienceItem[] = [
   {
     company: "Mighty Ventures",
-    role: "Team Leader & ReactJS, NextJS, React Native Developer",
+    role: "Team Leader & MERN Stack, React Native Developer",
     period: "Nov 2023 — Present",
     points: [
       "Led frontend development across healthcare, fintech/NBFC, event marketplace and car-rental products for web and mobile.",
@@ -101,7 +101,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: "LNX Cloud Technology",
-    role: "ReactJS, React Native Developer",
+    role: "MERN Stack, React Native Developer",
     period: "Jan 2022 — Nov 2023",
     points: [
       "Led React Native projects across social networking, interactive polling, creative design tools and video sharing.",
@@ -133,8 +133,11 @@ export const skillGroups: SkillGroup[] = [
     icon: Cpu,
     accent: "#6366f1",
     skills: [
+      "MERN Stack",
+      "MongoDB",
+      "Express.js",
       "React.js",
-      "Next.js",
+      "Node.js",
       "React Native",
       "TypeScript",
       "JavaScript",
@@ -203,23 +206,4 @@ export const skillGroups: SkillGroup[] = [
       "OpenCode",
     ],
   },
-];
-
-// Skill marquee — the technologies scrolling in the hero.
-export const marqueeSkills: string[] = [
-  "React",
-  "React Native",
-  "Next.js",
-  "TypeScript",
-  "Redux Toolkit",
-  "Tailwind CSS",
-  "Framer Motion",
-  "GSAP",
-  "Socket.io",
-  "Razorpay",
-  "Material UI",
-  "Firebase",
-  "Reanimated",
-  "Node.js",
-  "Expo",
 ];
