@@ -17,8 +17,7 @@ export function Hero() {
   return (
     <section id="hero" className="relative">
       <div className="container-x">
-        <div className="flex items-center justify-between gap-4 border-b border-line py-4">
-          <span className="label">Portfolio — 2026</span>
+        <div className="flex items-center justify-end gap-4 border-b border-line py-4">
           <span className="label hidden sm:block">Ahmedabad, India</span>
           <span className="label sm:hidden">Ahmedabad, IN</span>
         </div>
@@ -36,10 +35,9 @@ export function Hero() {
           <div className="mt-10 grid gap-10 border-t border-line pt-8 md:mt-14 xl:grid-cols-12">
             <Reveal delay={0.08} className="xl:col-span-7">
               <p className="max-w-xl text-lg leading-relaxed text-ink-soft md:text-xl">
-                Full-stack developer working in the MERN stack and React
-                Native. I take products from the first brief to the release
-                build, and stay close to the details that make them feel
-                finished.
+                Full-stack developer working in the MERN stack and React Native.
+                I take products from the first brief to the release build, and
+                stay close to the details that make them feel finished.
               </p>
 
               <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3">
